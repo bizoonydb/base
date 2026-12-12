@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRONES.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+   
+
+  <link rel="stylesheet" href="styledb.css">
+
+</head>
+<style>
+/* ---------- ESTILO DO MODAL ----------- */
+.modalbci {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.918);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999999; /* SEMPRE ACIMA DE TUDO */
+}
+
+.modalbci-content {
+    background: #292929;
+    color: #ffe606;
+    width: 420px;
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+    border: 2px solid #fbff00;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.699);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Animação suave */
+@keyframes fadeIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Inputs e botões */
+.modalbci input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    color: #00ff00;
+    font-size: 16px;
+    border: 2px solid #fbff00;
+    border-radius: 6px;
+}
+.modalbci button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #0077ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+.modalbci button:hover {
+    background: #005fcc;
+}
+
+/* -------- MENSAGENS -------- */
+.msg {
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.msg-erro {
+    color: #d60000;
+}
+
+.msg-ok {
+    color: #00a000;
+}
+
+.modalbci-content {
+    background: #080e19 !important;
+    color: #e6f7ff !important;
+    border-color: #00b7ff !important;
+    box-shadow: 0 0 24px rgba(0, 183, 255, 0.25);
+}
+
+.modalbci input {
+    background: #080e19 !important;
+    border-color: #00b7ff !important;
+    color: #e6f7ff !important;
+}
+
+.modalbci button {
+    background: #0879ad !important;
+}
+
+.modalbci button:hover {
+    background: #00b7ff !important;
+}
+
+.sidebar hr {
+    border-color: #00b7ff !important;
+}
+
+.sidebar p[style] {
+    color: #61d9ff !important;
+}
+</style>
+<body>
+    <header>
+        <h1 class="text-2xl font-bold">-----</h1><!-- CABEÇALHO -->
+    </header>
+    <div class="sidebar2"><!-- BARRA DOS BOTOES DO TIPO DE APARELHO -->
+
+        <!-- Adiciona Font Awesome (CDN) no <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<div class="botoes-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px;">
+     <a href="https://bizoonydb.github.io/PDFJS/a/G.html">
+        <i class="fa-solid fa-mobile-screen fa-3x"></i><span>CELL</span>
+    </a>
+     <a href="https://bizoonydb.github.io/PDFJS/db/console.html">
+        <i class="fa-solid fa-gamepad fa-3x"></i><span>CONSOLE</span>
+    </a>
+
+    <a >
+        <i class="fa-solid fa-helicopter fa-3x"></i><span>DRONE</span>
+    </a>
+    <a>
+        <i class="fa-solid fa-laptop fa-3x"></i><span>NOTEBOOK</span>
+    </a>
+    <a href="https://bizoonydb.github.io/PDFJS/db/GPU.html">
+        <i class="fa-solid fa-microchip fa-3x"></i><span>GPU</span>
+    </a>
+    <a>
+        <i class="fa-solid fa-tv fa-3x"></i><span>TV</span>
+    </a>
+    <input type="text" id="search" placeholder="⏳    PESQUISAR   ☁..↩">
+</div>
+ </div>
+    
+ 
+
+    <div class="sidebar"><!-- ONDE FICA AS PASTAS E ARQUIVOS -->
+
+        
+        
+         <hr style="border: 1px solid #fbff00; margin: 10px 0;"> <!-- Linha de separação -->
+   
+        <!-- Barra de pesquisa -->
+        <input type="text" id="search" placeholder="⏳    PESQUISAR   ☁..↩">
+        <hr style="border: 1px solid #fbff00; margin: 10px 0;"> <!-- Linha de separação -->
+  
+        
+    <details class="folder">
+      <summary><i class="fa-regular fa-folder icon-outline"></i> DATASHEET🟢</summary>
+           <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/ACT8846.pdf" class="file"><i class="far fa-file-pdf"></i> ACT8846</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/C2912103.pdf" class="file"><i class="far fa-file-pdf"></i> H9HCNNN8KUMLR</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/DS_K4A4G165WE_BC_I_Rev1_4-1.pdf" class="file"><i class="far fa-file-pdf"></i> K4A4G165WE</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/f460jeuapdf.pdf" class="file"><i class="far fa-file-pdf"></i> F460JEUA</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/H54G56CYRBX247-Hynix.pdf" class="file"><i class="far fa-file-pdf"></i> H54G56CYRBX247</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/KLM8G1GETF-B041 (1).pdf" class="file"><i class="far fa-file-pdf"></i> KLM8G1GETF-B041</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/KLMAG1JETD-B041.pdf" class="file"><i class="far fa-file-pdf"></i> KLMAG1JETD-B041</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/MP6543-MPS.pdf" class="file"><i class="far fa-file-pdf"></i> MP6543</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/OPT3101 (2).pdf" class="file"><i class="far fa-file-pdf"></i> OPT3101</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/QPF4206B.pdf" class="file"><i class="far fa-file-pdf"></i> QPF4206B</a>
+      <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/datasheet-drones/QPF4550 Preliminary Data Sheet Brief (1).pdf" class="file"><i class="far fa-file-pdf"></i> QPF4550</a>
+      
+  </details>
+      
+     
+
+</details>
+<hr style="border: 1px solid #fbff00; margin: 10px 0;"> <!-- Linha de separação -->
+<p style="color: #ffc400; margin: 5px 0;">DJI DRONES </p>
+
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI AIR 1</summary>
+
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/Air1-P03067.db3"
+   class="file-code2">
+   <i class="far fa-file-code"></i> BITMAP P03067
+</a>     
+
+</details>
+<details>
+  <summary><i class="fa-regular fa-folder icon-outline"></i> DJI AIR 2</summary>
+  <a href="#" data-url="https://raw.githubusercontent.com/bizoonydb/digital-board/main/DJI-air2.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+  <a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/AIR2_ELETRICAL_db" class="file-code"><i class="far fa-file-code"></i> REG BITMAP</a>
+  <a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/AIR2 PCB_db" class="file-code"><i class="far fa-file-code"></i> BOARD BITMAP</a>
+  <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/isdb/AIR2._hs" class="file-image"><i class="far fa-file-image"></i>INFO HARDWARE</a>
+  <details>
+  <summary><i class="fa-regular fa-folder icon-outline"></i> HARWARE SOLUTION</summary>
+  
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/AIR2-LAYOUT.pdf" class="file"><i class="far fa-file"></i> LAYOUT</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/AIR2-2.4GHZ.pdf" class="file"><i class="far fa-file"></i> 2.4GHZ</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/AIR2-5GHZ.pdf" class="file"><i class="far fa-file"></i> 5GHZ</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/AIR2-EMMC.pdf" class="file"><i class="far fa-file"></i> eMMC</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/AIR2-USB-C.pdf" class="file"><i class="far fa-file"></i> USB_C</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/AIR2-SD-CARD.pdf" class="file"><i class="far fa-file"></i> SD CARD</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/AIR2-OPT3101.pdf" class="file"><i class="far fa-file"></i> OTP3101</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/AIR2-ACT8846QM.pdf" class="file"><i class="far fa-file"></i> ACT8846QM</a>
+
+
+</details>
+  <a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/air2_cpu_mem_db" class="file-code"><i class="far fa-file-code"></i> CPU MEM BITMAP</a>
+  <a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/cpu nc_db" class="file-code"><i class="far fa-file-code"></i> CPU PADS </a>
+ <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Air2-PP002106.01.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> Air2 PP002106.01 
+</a>
+<a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Air2-PP001529_.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> Air2-PP001529
+</a>
+ <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Air2CPUMemorysket.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> Air2-CPU
+</a>
+ <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Air2-escPP001372.04 .json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> REG PP001372.04
+</a>
+ 
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI AIR 2S</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_AIR_2s.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/air2s_db" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+ <a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/isdb/air2s_hs" class="file-image"><i class="far fa-file-image"></i>INFO HARDWARE</a>      
+ <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Air2S-PP002283.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTLAYER
+</a>
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI AIR 3</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_AIR3_REF.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Air3-PP003520.03.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTLAYER
+</a>           
+
+</details>
+
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI AIR 3S</summary>
+
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/AIR3S_db" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/02/AIR3S_LAY_DB(4)_compressed.pdf" class="file"><i class="far fa-file-pdf"></i> LAYOUT</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJIAIR3S_SCH.pdf" class="file"><i class="far fa-file-pdf"></i> SCHEMATC </a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_AIR_3S.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+ <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Air3S-PP004417.06.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTLAYER
+</a>
+
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/02/USB_J17_compressed.pdf" class="file"><i class="far fa-file-pdf"></i> USBC_J17</a>
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/02/IR3S_eMMC_compressed.pdf" class="file"><i class="far fa-file-pdf"></i> eMMC PINOUT</a>
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/02/AIR3S_FPC_J8_compressed.pdf" class="file"><i class="far fa-file-pdf"></i> FPC J8</a>
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/02/J9_compressed.pdf" class="file"><i class="far fa-file-pdf"></i> FPC J9</a>
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/02/AIR3S_SD_CARD_compressed.pdf" class="file"><i class="far fa-file-pdf"></i> SD CARD</a>
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/02/AIR3S_ANT_DB_compressed.pdf" class="file"><i class="far fa-file-pdf"></i> ANTENA </a>
+</details>
+
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i>DJI AVATA 2</summary>
+
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/DJI_Avata2.db3"
+   class="file-code2">
+   <i class="far fa-file-code"></i> BITMAP
+</a>     
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI FLIP</summary>
+
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/Filp-PP004357.db3"
+   class="file-code2">
+   <i class="far fa-file-code"></i> BITMAP PP004357
+</a>     
+
+</details>
+
+      <details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI LITO X1</summary>
+
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/DJI-LitoX1.db3"
+   class="file-code2">
+   <i class="far fa-file-code"></i> BITMAP 
+</a>     
+
+</details>
+
+      
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI NEO</summary>
+
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/Neo-pp004398-04.db3"
+   class="file-code2">
+   <i class="far fa-file-code"></i> BITMAP pp004398-04
+</a>     
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI NEO 2</summary>
+
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/Neo2.db3"
+   class="file-code2">
+   <i class="far fa-file-code"></i> BITMAP
+</a>     
+
+</details>
+
+
+
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MAVIC PRO</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_MAVIC_PRO.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/mavic pro_db" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/db/isdb/mavicpro_hs" class="file-image"><i class="far fa-file-image"></i>INFO HARDWARE</a>
+             
+ <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Mavic_PRO-P024422.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTLAYER 
+</a>
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/MavicPro-AP.db3"
+   class="file-code2">
+   <i class="far fa-file-code"></i> BITMAP AP
+</a>     
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MAVIC 2</summary>
+<a class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/MAVIC2.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTILAYER
+</a>     
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MAVIC 3</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_MAVC_3.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/MAVIC3 REG_db" class="file-code"><i class="far fa-file-code"></i>REG BITMAP</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/mavic3_db" class="file-code"><i class="far fa-file-code"></i>PBC BITMAP</a>
+     <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/DJI_Mavic3_esc-PP002163.04 .json"
+   class="file-code2">
+   <i class="far fa-file-code"></i>REG PP002163.04 
+</a>         
+ <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Mavic3_PP002022.10.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> Mavic3 PP002022.10 
+</a>
+<a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/Mavic3PP002022.09.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> Mavic3-PP002022.09 
+</a>
+<a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/DJI_Mavic3-PP002022.06.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> Mavic3-PP002022.06 
+</a>
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MAVIC 3 PRO</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_MAVIC_3PRO.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/MVC3PRO.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTILAYER
+</a>        
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MAVIC 4 PRO</summary>
+
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/Mavic4Pro-PP004607.db3"
+   class="file-code2">
+   <i class="far fa-file-code"></i> BITMAP PP004607
+</a>     
+
+</details>
+
+
+
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MINI 1</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_MINI_1.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/MINI1.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTILAYER
+</a>
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MINI 2</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJ_MINI_2.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/mine2_db" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+             
+ <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/MINI2.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTILAYER
+</a>
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MINI 3</summary>
+<a class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/mini3_db" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/MINI3-5.8GHZ.pdf" class="file"><i class="far fa-file"></i> 5.8GHZ</a>
+          <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/MINI3.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTILAYER
+</a>
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MINI 3PRO</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_MINI_3PRO.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+
+  <a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/SM/MINI3PRO_INFO_hs" class="file-image"><i class="far fa-file-image"></i>TENSÕES</a>
+    <details>
+  <summary><i class="fa-regular fa-folder icon-outline"></i> HARWARE SOLUTION</summary>
+  
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/MINI3PRO-LAYOUT.pdf" class="file"><i class="far fa-file"></i> LAYOUT</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/MINI3PRO-2.4GHZ.pdf" class="file"><i class="far fa-file"></i> 2.4GHZ</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/MINI3PRO-5.8GHZ.pdf" class="file"><i class="far fa-file"></i> 5.8GHZ</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/MINI3PRO-eMMC.pdf" class="file"><i class="far fa-file"></i> eMMC</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/MINI3PRO-USB_C.pdf" class="file"><i class="far fa-file"></i> USB_C</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/MINI3PRO-SD_CARD.pdf" class="file"><i class="far fa-file"></i> SD CARD</a>
+ <a href="#" data-url="https://bizoonydb.github.io/new/pda/04/MINI3PRO-VOLTAGE.pdf" class="file"><i class="far fa-file"></i> VOLTAGE</a>
+ 
+
+
+</details>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/mini3pro_db" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+  <a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/3PRO.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTILAYER
+</a>
+
+</details>
+
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MINI 4 PRO</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI_MINI_4PRO.pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/mini4pro_db" class="file-code"><i class="far fa-file-code"></i>MAIN BITMAP</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/mini4pro_sub1_db" class="file-code"><i class="far fa-file-code"></i>SUB1 BITMAP</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/mini4pro_sub2_db" class="file-code"><i class="far fa-file-code"></i>SUB2 BITMAP</a>
+<a href="javascript:void(0)"
+   data-url="https://server515.github.io/01/2.html?file=https://pub-108997d22bd848ec9f92cfe6ca1ddec2.r2.dev/drone/4PRO.json"
+   class="file-code2">
+   <i class="far fa-file-code"></i> MULTILAYER
+</a>
+
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI MINI 5 PRO</summary>
+
+ <a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new/db/dbsview.html?file=https://bizoonydb.github.io/new/bitmap/mini5pro.dbs"
+   class="file-code">
+   <i class="far fa-file-code"></i> BITMAP
+</a>
+<a href="javascript:void(0)"
+   data-url="https://bizoonydb.github.io/new2/viewerdb3.html?file=https://bizoonydb.github.io/new2/DJI/Mini5Pro.db3"
+   class="file-code">
+   <i class="far fa-file-code"></i> MULTLAYER
+</a>
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI 4P</summary>
+
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/DJI-4P.bvr" class="file-code"><i class="far fa-file-code"></i>IMU BITMAP</a>
+ <a href="javascript:void(0)"
+   data-url="https://pcb.tallerosoft.com/digital/ui.html?file=https://bizoonydb.github.io/new/pcb/DJI 4P IMU-P02073.05 PCB layer.pcb"
+   class="file-code2">
+   <i class="far fa-file-code"></i> DJI 4P IMU-P02073.05 
+</a>
+             
+
+</details>
+
+
+
+<hr style="border: 1px solid #fbff00; margin: 10px 0;"> <!-- Linha de separação -->
+<p style="color: #ffc400; margin: 5px 0;">AGRAS </p>
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> D6000I</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/BLOCK_DIAGRAM.pdf" class="file"><i class="far fa-file"></i> BLOCK DIAGRAM</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/CODE_ERROR.pdf" class="file"><i class="far fa-file"></i> CODE ERROR</a>
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> D9000I GENERATOR</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/D9000I-L.pdf" class="file"><i class="far fa-file"></i> DIAGRAM</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Generator_Operation_Safety_Guidelines.pdf" class="file"><i class="far fa-file"></i> GUIDE</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/GERATOR_OPETION_D9000I.pdf" class="file"><i class="far fa-file"></i> GERATOR OPTION</a>
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> D12000i</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/DJI_D12000I_DIAGRAM_BLOCK.pdf" class="file"><i class="far fa-file"></i> BLOCK DIAGRAM</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/DJI_D12000I-GUIDE.pdf" class="file"><i class="far fa-file"></i> GUIDE</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/DJI_D12000I-INFO.pdf" class="file"><i class="far fa-file"></i> INFO</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/EFI_ERROR_CODE.pdf" class="file"><i class="far fa-file"></i> ERRO CODE</a>
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> DJI - MG</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Manual_work.pdf" class="file"><i class="far fa-file"></i> MANUAL WORK</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Recommended_Maintenance_Cycle.pdf" class="file"><i class="far fa-file"></i> MANUTENTION CICLE</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Troubleshooting_Guide_.pdf" class="file"><i class="far fa-file"></i> TROBLESHOTING</a>
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> MG  -  SERIE</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Disassembling_and_ASSEMBLING_THE_MG1P.pdf" class="file"><i class="far fa-file"></i> MG-1P</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Introduction_to.pdf" class="file"><i class="far fa-file"></i> INTRODUCTION TO REPAIR</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/MG-1P_Damage.pdf" class="file"><i class="far fa-file"></i> MG-1P DAMAGE</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/MG-1S_Damage_Assessment.pdf" class="file"><i class="far fa-file"></i> MG-1S DAMAGE</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/MG-1P_FUNTIONAL.pdf" class="file"><i class="far fa-file"></i> MG-1P FUNTIONAL</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/MG-1SSAD.pdf" class="file"><i class="far fa-file"></i> MG-1S FUNTIONAL</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/MG-1S各模块.pdf" class="file"><i class="far fa-file"></i> MG-1S</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Troubleshooting_Guide.pdf" class="file"><i class="far fa-file"></i> Troubleshooting</a>
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> T10</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Agras_T10_REPAIR_(2).pdf" class="file"><i class="far fa-file"></i> REPAIR 1</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Agras_T10_REPAIR.pdf" class="file"><i class="far fa-file"></i> REPAIR 2</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Spreading_System_3.0.pdf" class="file"><i class="far fa-file"></i> SPREADING SYSTEM</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T10_Drone_Recommended_Maintenance.pdf" class="file"><i class="far fa-file"></i> REPAIR 3</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Troubleshooting_Agras_Drones,_Edition_#4.pdf" class="file"><i class="far fa-file"></i> TROBLESHOOTING</a>
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> T16</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/2019_Troubleshooting_Guide_2.pdf" class="file"><i class="far fa-file"></i> TROBLESHOOT 1</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/2019_Troubleshooting_Guide_for_DJI_Agras_Products.pdf" class="file"><i class="far fa-file"></i> TROBLESHOOT 2</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/pdf_part_9_191425434_231000704.pdf" class="file"><i class="far fa-file"></i> PDF T16</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T16_Dealer_Repair_Training.pdf" class="file"><i class="far fa-file"></i> DEALER REPAIR</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T16_Pre-Flight_and_Post-Flight_Check_&_Flight_Test.pdf" class="file"><i class="far fa-file"></i> CHECK FLIGHT</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T16_Repair_Guide.pdf" class="file"><i class="far fa-file"></i> REPAIOR GUIDE 1</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T16_Repair_Guide2.pdf" class="file"><i class="far fa-file"></i> REPAIR GUIDE 2</a>
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> T20</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/4-Channel_Battery_Charger.pdf" class="file"><i class="far fa-file"></i> BATTERY CHARGER</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Agras_T20_Repair_Training.pdf" class="file"><i class="far fa-file"></i> REPAIR 1</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Product_Issue_Troubleshooting.pdf" class="file"><i class="far fa-file"></i> TROBLE 1</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Spreading_System_Repair_Training.pdf" class="file"><i class="far fa-file"></i> REPAIR 2</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T_Series_Spreading_System.pdf" class="file"><i class="far fa-file"></i> REPAIR 3</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T16_Remote_Controller_Training.pdf" class="file"><i class="far fa-file"></i> REMOTE CONTROL</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T20_Controller_Repair_Training.pdf" class="file"><i class="far fa-file"></i> CONTROL REPAIR</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T20_Controller_Repair_Training2.pdf" class="file"><i class="far fa-file"></i> CONTROL REPAIR 2</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T20_Repair_Guide.pdf" class="file"><i class="far fa-file"></i> REPAIR GUIDE</a>
+  
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> T30</summary>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/(T30_Battery_&_Charger)_.pdf" class="file"><i class="far fa-file"></i> BATERRY CHARGER</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/(T30_Battery_&_Charger).pdf" class="file"><i class="far fa-file"></i> BATERRY CHARGER 2</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T30_Assembly_and_Disassembly.pdf" class="file"><i class="far fa-file"></i> ASSEMBLY AND DISASSEMBLY</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T30_Drone_Recommended_Maintenance.pdf" class="file"><i class="far fa-file"></i> REPAIR 1</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T30_Module_Introduction.pdf" class="file"><i class="far fa-file"></i> MODULE INTRODUTION</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T30_REPAIR_2.pdf" class="file"><i class="far fa-file"></i> REPAIR 2</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T30_REPAIR.pdf" class="file"><i class="far fa-file"></i> REPAIR 3</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T30_The_Introduction_of.pdf" class="file"><i class="far fa-file"></i> INTRODUCTION MAINTENCE</a>
+</details>
+
+<details class="folder">
+  <summary><i class="fa-regular fa-folder icon-outline"></i> T40 E T20P</summary>
+ <details>
+<summary><i class="fa-regular fa-folder icon-outline"></i>REMOTE CONTROL</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/RC%20PLUS%20IMAGE .pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/DJI_RCPlusRepair_Training.pdf" class="file"><i class="far fa-file"></i> RC PLUS REPAIR</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/RC%20Plus-PP001927.07%20PCB%20layer.bvr" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/layout_completo%20(14).pdf" class="file"><i class="far fa-file-pdf"></i> LAYOUT</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/layout_completo%20(6).pdf" class="file"><i class="far fa-file-pdf"></i> INPUT USB-C</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/layout_completo%20(33).pdf" class="file"><i class="far fa-file-pdf"></i> SD CARD</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/layout_completo%20(11).pdf" class="file"><i class="far fa-file-pdf"></i> NC PAD</a>
+             
+
+</details>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T40_&_T20P_SpreadingSystemRepair_Training.pdf" class="file"><i class="far fa-file"></i> SPREADING SYSTEM</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/T40_&T20PRepair_Training.pdf" class="file"><i class="far fa-file"></i> REPAIR 1</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Troubleshooting_Agras_Drones_2022_(2).pdf" class="file"><i class="far fa-file"></i> TROBLE AGRAS 1</a>
+  <a href="#" data-url="https://bizoonydb.github.io/new/pda/Troubleshooting_Agras_Drones_2022.pdf" class="file"><i class="far fa-file"></i> TROBLE AGRAS 2</a>
+</details>
+
+
+<hr style="border: 1px solid #fbff00; margin: 10px 0;"> <!-- Linha de separação -->
+<p style="color: #ffc400; margin: 5px 0;">RC- REMOTE CONTROL </p>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i> DJI RC-N1</summary>
+
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/RC1-N1-BASE_hs" class="file-code"><i class="far fa-file-image"></i>INFO_HARDWARE</a>
+
+
+             
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i>DJI RC PLUS</summary>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/RC%20PLUS%20IMAGE .pdf" class="file"><i class="far fa-file-pdf"></i> IMAGE REF</a>
+<a href="#" data-url="https://bizoonydb.github.io/new/pda/DJI_RCPlusRepair_Training.pdf" class="file"><i class="far fa-file"></i> RC PLUS REPAIR</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/RC%20Plus-PP001927.07%20PCB%20layer.bvr" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/layout_completo%20(14).pdf" class="file"><i class="far fa-file-pdf"></i> LAYOUT</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/layout_completo%20(6).pdf" class="file"><i class="far fa-file-pdf"></i> INPUT USB-C</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/layout_completo%20(33).pdf" class="file"><i class="far fa-file-pdf"></i> SD CARD</a>
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/layout_completo%20(11).pdf" class="file"><i class="far fa-file-pdf"></i> NC PAD</a>
+             
+
+</details>
+<details>
+<summary><i class="fa-regular fa-folder icon-outline"></i>DJI RC PRO</summary>
+
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/RC%20Pro-PP002391.04%20SUB%20PCB%20layer.bvr" class="file-code"><i class="far fa-file-code"></i>SUB BITMAP</a>
+
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/RC%20Pro-SUB%20PCB%20layer.bvr" class="file-code"><i class="far fa-file-code"></i>SUB BITMAP</a>
+
+<a href="#" data-url="https://bizoonydb.github.io/PDFJS/build/DRONE/RC%20Pro-PP002433.06%20PCB%20layer.bvr" class="file-code"><i class="far fa-file-code"></i>BITMAP</a>
+
+             
+
+</details>
+  <hr style="border: 1px solid #fbff00; margin: 10px 0;"> <!-- Linha de separação -->
+<details class="AQUI ESCREVE FOLDERR">
+<summary><i class="fa-regular fa-folder icon-outline"></i> BACKUP🔒</summary>
+  <details>
+           <summary><i class="fa-regular fa-folder icon-outline"></i> ADMIN🔒</summary>
+           <a href="#" data-url="URL" class="file"><i class="far fa-file-pdf"></i> NOME🔒</a>
+          
+  </details>
+      
+  </div>
+
+
+
+  <div class="tab-container" id="tabContainer"><!-- LUGAR ONDE APARECE AS ABAS DO IFRAME -->
+    <button id="toggleExpand" class="expand-btn">⇔</button>
+    <div class="tabs" id="tabs"></div>
+    <div class="iframe-container" id="iframeContainer"></div><!-- IFRAME-->
+  </div>
+  <div id="dbAlert">
+    <p>POR FAVOR, FECHE O BITMAP ATUAL PARA NÃO SOBRECARREGAR O SISTEMA.</p><!-- -->
+    <button onclick="closeAlert()">ENTENDI</button>
+  </div>
+  
+  <div class="watermark" id="watermark">Usuário: Carregando...</div><!--NOME DE USUARIO EMAIL E SENHA -->
+
+<!-- Modal de validação premium -->
+<div class="modalbci" id="modalbci">
+    <div class="modalbci-content">
+         <h2>CONTEUDO EXCLUSIVO PARA CONTAS PREMIUM</h2><br>
+          <h4>ATENÇÃO</h4><br> O CONTEUDO É EXCLUSIVO PARA CONTAS PREMIUM<br>DIGITE O CÓDIGO ABAIXO PARA ACESSAR O CONTEUDO</p><br>
+
+          <br>
+          <h5>SE NÃO TEM UMA CONTA PREMIUM, ADQUIRA UMA ATRAVES DO NOSSO WHATSAPP +55 (33)98444-4376</h5>
+          <br><hr><br>
+          <h3>COLE SEU CODIGO PREMIUM: </h3>
+
+        <input type="password" id="codigoInput" placeholder="Código premium"><button id="mostrarCodigoBtn" style="margin-top:5px;">Mostrar</button>
+
+
+        <button id="confirmarBtn">Confirmar</button>
+
+        <p id="mensagem" class="msg"></p>
+
+        <br>
+        <p>Não tem uma conta premium?<br>
+        Whatsapp: <b>+55 (33) 98444-4376</b>
+        </p>
+    </div>
+</div>
+
+
+    <!-- AREA COM IMAGEM -->
+  <div class="area-com-imagem">
+    <img src="https://bizoonydb.github.io/new2/base2.jpeg" alt="baner 1">
+    
+  </div> 
+
+
+
+    <!-- Imagem Fixa CABEÇALHO HENDER -->
+  <div class="fixed-image">
+    <img src="https://bizoonydb.github.io/new2/CABC.jpeg" alt="Imagem Fixa">
+  </div>
+
+
+
+
+<!-- BUSCA POR CI -->
+  <!-- Container de busca fixa -->
+    <div class="search-container">
+       
+        <span class="close-btnv" onclick="ocultarContainer()">X</span>
+    </div>
+
+    <!-- Resultados da busca -->
+    <div id="resultado"></div>
+<script>
+/* ----------- VARIÁVEIS ----------- */
+const modalbci = document.getElementById('modalbci');
+const inputCodigo = document.getElementById('codigoInput');
+const btnConfirmar = document.getElementById('confirmarBtn');
+const mensagem = document.getElementById('mensagem');
+const btnMostrar = document.getElementById('mostrarCodigoBtn');
+
+const codigoCorreto = "DBED0436051";
+const chaveLocalStorage = "bci_ativado";
+
+/* ----------- TRANSFORMAR EM MAIÚSCULO ----------- */
+inputCodigo.addEventListener("input", () => {
+    inputCodigo.value = inputCodigo.value.toUpperCase();
+});
+
+/* ----------- MOSTRAR / OCULTAR CÓDIGO ----------- */
+btnMostrar.addEventListener("click", () => {
+    if (inputCodigo.type === "password") {
+        inputCodigo.type = "text";
+        btnMostrar.textContent = "Ocultar";
+    } else {
+        inputCodigo.type = "password";
+        btnMostrar.textContent = "Mostrar";
+    }
+});
+
+/* ----------- VERIFICA AO CARREGAR ----------- */
+window.addEventListener("load", () => {
+    const ativado = localStorage.getItem(chaveLocalStorage);
+    if (ativado === "true") {
+        modalbci.style.display = "none";
+    }
+});
+
+/* ----------- BOTÃO DE CONFIRMAÇÃO ----------- */
+btnConfirmar.addEventListener("click", () => {
+
+    const codigoDigitado = inputCodigo.value.trim();
+
+    if (codigoDigitado === codigoCorreto) {
+
+        localStorage.setItem(chaveLocalStorage, "true");
+
+        mensagem.textContent = "ACESSO LIBERADO!";
+        mensagem.className = "msg msg-ok";
+
+        setTimeout(() => {
+            modalbci.style.display = "none";
+        }, 1000);
+
+    } else {
+        mensagem.textContent = "❌ CÓDIGO INCORRETO!";
+        mensagem.className = "msg msg-erro";
+    }
+});
+</script>
+
+<script src="scriptdb2.js"></script>
+
+<style>
+#clock-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999999;
+    padding: 10px 14px;
+    border: 1px solid rgba(0, 183, 255, 0.7);
+    border-radius: 10px;
+    background: rgba(3, 10, 20, 0.92);
+    box-shadow: 0 0 18px rgba(0, 183, 255, 0.2), inset 0 0 12px rgba(0, 183, 255, 0.08);
+    color: #61d9ff;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+#digital-time {
+    font-family: "Courier New", monospace;
+    font-size: 25px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    color: #8cf0ff;
+    text-shadow: 0 0 6px #00b7ff, 0 0 14px rgba(0, 183, 255, 0.75);
+}
+
+#date {
+    margin-top: 5px;
+    color: #61d9ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#clock-user {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(0, 183, 255, 0.35);
+    color: #8cf0ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 7px rgba(0, 183, 255, 0.55);
+}
+
+@media (max-width: 600px) {
+    #clock-container {
+        right: 10px;
+        bottom: 10px;
+        padding: 8px 10px;
+    }
+
+    #digital-time {
+        font-size: 20px;
+    }
+}
+</style>
+
+<div id="clock-container" aria-label="Relógio digital">
+    <div id="digital-time"></div>
+    <div id="date"></div>
+    <div id="clock-user"></div>
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+    document.getElementById("digital-time").textContent =
+        now.toLocaleTimeString("pt-BR", { hour12: false });
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("pt-BR", {
+            weekday: "short",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+}
+
+function updateClockUser() {
+    const userElement = document.getElementById("clock-user");
+
+    try {
+        const users = JSON.parse(localStorage.getItem("usuariosCadastrados") || "[]");
+        const savedUser = Array.isArray(users) && users.length > 0
+            ? users[users.length - 1]
+            : null;
+        userElement.textContent = savedUser && savedUser.username
+            ? `USUÁRIO: ${savedUser.username}`
+            : "USUÁRIO NÃO IDENTIFICADO";
+    } catch (error) {
+        console.error("Não foi possível carregar o usuário salvo.", error);
+        userElement.textContent = "USUÁRIO INDISPONÍVEL";
+    }
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+updateClockUser();
+window.addEventListener("storage", updateClockUser);
+</script>
+
+</body>
+</html>
